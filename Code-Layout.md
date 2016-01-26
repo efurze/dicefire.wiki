@@ -56,7 +56,11 @@ All the web stuff.
 
 Pages associated with user-submitted AIs:
 *AI Leaderboard (ai_list.hbs)
+
 *AI info (ai_detail.hbs)
+
 *AI submission (submit.hbs)
+
 *test.hbs: the user can test out a submitted AI (play a game against it) before actually submitting. This page sets that up.
+
 *play.hbs: submitted AI's have a "play against this AI" link in their detail page that lets users play 1-on-1 against that AI. This page loads that game.
