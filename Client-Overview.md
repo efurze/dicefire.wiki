@@ -63,7 +63,6 @@ At startup, the following happens:
 
 * Client.init() called with a gameId
 * Client makes HTTP request for gameInfo for given gameId
-* WebSocket map_available message is received in Client.map_update(), prompting:
 * Client makes HTTP request for the map data
 
 Client finishes initialization when:
