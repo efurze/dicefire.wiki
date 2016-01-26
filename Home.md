@@ -50,7 +50,7 @@ Files of note:
 * public/js/app/client.js [actual client]
 * Basically everything else under public/js/ that's not in app/
 
-Despite not running the game engine, the standalone client is much more complicated. This is mainly due to the fact that everything is asynchronous and controlled over a websocket by the server. It serves 3 (mostly) independent functions: rendering states pushed by the server, accepting user inputs to transmit back to the server, and running AIs as background tasks.  When connected as a 'viewer' (init() is called with 'watch' set to true), only the first function is utilized - the user is only allowed to watch (or replay) a game in which he's not participating. When connected as a player, AIs may or may not also be active in the client.
+Despite not running the game engine, the standalone client is much more complicated. This is mainly due to the fact that everything is asynchronous and controlled over a websocket by the server. It also serves three (mostly) independent functions: rendering states pushed by the server, accepting user inputs to transmit back to the server, and running AIs as background tasks.  When connected as a 'viewer' (init() is called with 'watch' set to true), only the first function is utilized - the user is only allowed to watch (or replay) a game in which he's not participating. When connected as a player, AIs may or may not also be active in the client.
 
 The asynchronous inputs the client has to manage are: server commands (via websocket), http state downloads, state rendering, user inputs. 
 
