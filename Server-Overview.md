@@ -4,7 +4,7 @@ The server is all in app/gameserver.js. It's fairly simple - it just creates an 
 ##### Game Creation Flow
 Game creation is handled by GameManager in gamerserver.js.
 
-A user starts a game by going to the setup page and selecting the player list. The setup page forwards the player list via HTTP post to the /createGame web route, which is handled by GameManager.createGame(). CreateGame() randomizes the player order, saves the gameInfo (which just consists of playerIDs and gameId) to redis, and creates a new GameServer for that gameId. The Gameserver starts listening for incoming Websocket connections on the gameId channel. This model makes the gamestate resilient to server restarts: on startup, the GameManager looks in redis for active gameIds (they're stored in a separate key) and re-instantiates the server for each one (all gamestate is also stored in redis, so the server state can be restored).
+A user starts a game by going to the setup page and selecting the player list. The setup page generates a game uuid and POSTs the gameId and player list to the /createGame web route, which is handled by GameManager.createGame(). CreateGame() randomizes the player order, saves the gameInfo (which just consists of playerIDs and gameId) to redis, and creates a new GameServer for that gameId. The Gameserver starts listening for incoming Websocket connections on the gameId channel. This model makes the gamestate resilient to server restarts: on startup, the GameManager looks in redis for active gameIds (they're stored in a separate key) and re-instantiates the server for each one (all gamestate is also stored in redis, so the server state can be restored).
 
 ##### Game initialization
 This is all handled by the GameServer class.
