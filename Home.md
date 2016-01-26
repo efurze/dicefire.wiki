@@ -60,14 +60,23 @@ Despite not running the game engine, the standalone client is much more complica
 The initialization control flow is (several of these steps happen in an indeterminate order):
 
 >=> HTTP request gameInfo (list of player names)
+>
 >=> WebSocket map_available message (Client.map_update())
+>
 >=> HTTP request map data (Downloader.getMap())
+>
 >=> HTTP download gameInfo (Client.gameInfoCB())
+>
 >=> HTTP download map data (Client.mapData())
+>
 >=> WebSocket state <id> available (Client.state())
+>
 >=> HTTP request state <id> (History.getState())
+>
 >=> HTTP download state <id> (Client.processNextState())
+>
 >=> Render state
+>
 >=> Client.stateRendered - forwards state to controllers
 
 
