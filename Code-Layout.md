@@ -1,6 +1,6 @@
 # Code Layout
 
-#####/app
+#####app/
 
 This is where the game server lives. 
 
@@ -16,11 +16,11 @@ Gameserver will create one of these for each human player in each game. It imple
 
 The AI equivalent of playerSocketWrapper. Gameserver creates one of these for each AI player in each game.
 
-#####/controllers
+#####controllers/
 
 Handles the various web routes. They're sort of arbitrarily allocated. UserAI.js handles most of the AI stuff (like code submission). Game.js handles most of everything else. 
 
-#####/lib
+#####lib/
 
 Server utilities.
 
@@ -32,10 +32,31 @@ Server logger. Echoes to console and saves to Redis.
 
 Implements the Elo rating algorithm
 
-#####/public/js
+#####public/js/
 
 All the client code
 
-#####/views
+#####public/js/game/
+
+This is all the core game code. If you don't care about UI or user interaction - and initialized Engine with some Bots from the ai/ directory - everything needed to create and run a game is in this dir.
+
+#####public/js/ai/
+
+Different bot AI's. This has nothing to do with user-submitted AI's. These are just the bots that the user can choose to play against in a normal game.
+
+#####public/js/network/
+
+Used by Client and Gameserver. WebSocket wrapper and message definitions.
+
+#####views/
 
 All the web stuff. 
+
+#####views/ai/
+
+Pages associated with user-submitted AIs:
+*AI Leaderboard (ai_list.hbs)
+*AI info (ai_detail.hbs)
+*AI submission (submit.hbs)
+*test.hbs: the user can test out a submitted AI (play a game against it) before actually submitting. This page sets that up.
+*play.hbs: submitted AI's have a "play against this AI" link in their detail page that lets users play 1-on-1 against that AI. This page loads that game.
