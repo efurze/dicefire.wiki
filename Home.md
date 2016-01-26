@@ -50,38 +50,51 @@ Files of note:
 * public/js/app/client.js [actual client]
 * Basically everything else under public/js/ that's not in app/
 
-Despite not running the game engine, the standalone client is much more complicated. This is mainly due to the fact that everything is asynchronous and controlled over a websocket by the server. The asynchronous inputs the client has to manage are: server commands (via websocket), http state downloads, state rendering, user inputs. The basic behavior of the client is:
+Despite not running the game engine, the standalone client is much more complicated. This is mainly due to the fact that everything is asynchronous and controlled over a websocket by the server. It serves 3 (mostly) independent functions: rendering states pushed by the server, accepting user inputs to transmit back to the server, and running AIs as background tasks.  When connected as a 'viewer' (init() is called with 'watch' set to true), only the first function is utilized - the user is only allowed to watch (or replay) a game in which he's not participating. When connected as a player, AIs may or may not also be active in the client.
+
+The asynchronous inputs the client has to manage are: server commands (via websocket), http state downloads, state rendering, user inputs. 
+
+The basic behavior of the client is:
 
 * Get update notification from the server over websocket
 * Download the state
 * Render the state
 * Send user commands (attack/end_turn) back to server over websocket
 
-The initialization control flow is (several of these steps happen in an indeterminate order):
+At startup, the following happens:
 
->=> HTTP request gameInfo (list of player names)
->
->=> WebSocket map_available message (Client.map_update())
->
->=> HTTP request map data (Downloader.getMap())
->
->=> HTTP download gameInfo (Client.gameInfoCB())
->
->=> HTTP download map data (Client.mapData())
->
->=> WebSocket state <id> available (Client.state())
->
->=> HTTP request state <id> (History.getState())
->
->=> HTTP download state <id> (Client.processNextState())
->
->=> Render state
->
->=> Client.stateRendered - forwards state to controllers
+* Client.init() called with a gameId
+* Client makes HTTP request for gameInfo for given gameId
+* WebSocket map_available message is received in Client.map_update(), prompting:
+* Client makes HTTP request for the map data
 
+Client finishes initialization when:
 
+* GameInfo request completes (Client.gameInfoCB() is called)
+* MapData request completes (Client.mapData() is called)
 
-Additionally, it can (optionally) run the AIs. The AIs are more-or-less independent from the rest of the client - they can, in principle, be for a completely different game (although that's not currently implemented).
+At this point, the following happens repeatedly
+
+> WebSocket state_update message is received (Client.state() is called), prompting:
+>
+>=> Client makes HTTP request for the state 
+>
+>=> HTTP request callback to Client.processNextState()
+>
+>=> Client.render() => Renderer.stateUpdate()
+>
+>=> Client.stateRendered() forwards state to controllers
+>
+>=> Client.processNextState()
+
+The state pushing and rendering are not synchronized, so many states can buffer before they're displayed. The buffering is handled by js/utils/History.js. This is further complicated by the fact that the user can view previously rendered 'historical' states.
+
+If the client isn't a watcher, it will, at some point, get a 'create_human' message from the server, which assigns the client a playerId. The server also sends a 'start_turn' message to let the client know that it's ready to accept moves from the user.
+
+The Client state handling is generally pretty messy and a bit fragile. It should probably be turned into an explicit state machine at some point, although I think that would require adding e.g. a 'client_initialized' message to the Socket protocol so the client and server can synchronize. As it is, the server just sends events without waiting for the client to be ready.
+
+Additionally, it can (optionally) run the AIs. The AIs are more-or-less independent from the rest of the client - they can, in principle, be for a completely different game (although that's not currently implemented). The client starts an AI when it gets a 'create_bot' message (Client.create_bot() is invoked). The created AI is handled by js/controllers/socketAIController.js
+
 ## Thunderdome
 
 ## User-Generated AI Submission
