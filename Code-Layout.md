@@ -6,7 +6,7 @@ This is where the game server lives.
 
 ######gameserver.js
 
-Implements the actual server. Listens for websocket connections and instantiates a new /public/js/game/engine for each new game.
+Implements the actual server. Listens for websocket connections and instantiates a new [engine](https://github.com/mikeslemmer/dicefire/blob/master/public/js/game/engine.js) for each new game.
 
 ######playerSocketWrapper.js
 
@@ -18,7 +18,7 @@ The AI equivalent of playerSocketWrapper. Gameserver creates one of these for ea
 
 #####controllers/
 
-Handles the various web routes. They're sort of arbitrarily allocated. UserAI.js handles most of the AI stuff (like code submission). Game.js handles most of everything else. 
+Handles the various web routes. They're sort of arbitrarily divided. UserAI.js handles most of the AI stuff (like code submission). Game.js handles most of everything else. 
 
 #####lib/
 
