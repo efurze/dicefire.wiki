@@ -13,7 +13,7 @@ On creation, the GameServer determines how many humans are supposed to play, and
 
 On socket connection, the following happens:
 
-* => 'map' socket message is sent to the connecting client. This prompts the client to download the map [writing this I've realized that this message is totally unnecessary - if a game exists, it always has a map. The client should automatically download the map when it starts. This message will probably go away.]
+* ~~=> 'map' socket message is sent to the connecting client. This prompts the client to download the map [writing this I've realized that this message is totally unnecessary - if a game exists, it always has a map. The client should automatically download the map when it starts. This message will probably go away.]~~ Duly eliminated
 * => if the game has already started, a 'state_update' message with the latest stateId is sent.
 
 On game start, the following happens:
