@@ -55,6 +55,7 @@ All the web stuff.
 #####views/ai/
 
 Pages associated with user-submitted AIs:
+
 *AI Leaderboard (ai_list.hbs)
 
 *AI info (ai_detail.hbs)
