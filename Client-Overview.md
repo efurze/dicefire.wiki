@@ -68,7 +68,7 @@ At startup, the following happens:
 Client finishes initialization when:
 
 * GameInfo request completes (Client.gameInfoCB() is called)
-* MapData request completes (Client.mapData() is called)
+* MapData request completes (Client.mapDataCB() is called)
 
 At this point, the following happens repeatedly
 
