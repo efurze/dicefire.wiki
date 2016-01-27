@@ -8,7 +8,7 @@ Welcome to the dicefire wiki!
 
          //nodeArgs: ['--debug-brk']
 * Stop and restart the server (the automatic grunt restart doesn't work for this)
-* Point your browser to localhost:1337
+* Point your browser to 127.0.0.1:1337  [localhost doesn't always work for some reason]
 * Wait ~20 seconds. It's pretty slow to connect
 
 ######If You Add a New Client-Side File 
