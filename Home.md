@@ -18,6 +18,17 @@ add it to
 
 which is automatically inserted to all the client layouts.
 
+######Keep Client Code Cross-Platform
+
+Unless it's something that you're sure will only run in the browser (like the Uploader or WebWorker), make sure all client code is runnable in node. All that means is adding the following to the bottom of every file:
+
+      if (typeof module !== 'undefined' && module.exports){
+	   module.exports = <ModuleName>;
+      }
+
+Make sure the _ModuleName_ you export matches the classname that's visible in the browser. And if your file uses any external classes, you'll need to require them inside of a similar wrapper.
+
+-----------
 [Client Overview](https://github.com/mikeslemmer/dicefire/wiki/Client-Overview)
 
 [Server Overview](https://github.com/mikeslemmer/dicefire/wiki/Server-Overview)
