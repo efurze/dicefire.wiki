@@ -35,7 +35,7 @@ Make sure the _ModuleName_ you export matches the classname that's visible in th
 
 ######Runtime ASSERTS
 
-There's an ASSERT function available as Globals.ASSERT client-side or Logger.ASSERT server-side (this should probably be merged into a single globally-available function). If something asserts client-side, an ERROR-level log statement is made (which triggers an error report upload) with the stack trace and the debugger is triggered. Server-side just logs the stack trace. Obviously there's no preprocessor in javascript, so your assert condition check will always run even if asserts are globally disabled.
+There's an ASSERT function available as Globals.ASSERT client-side or Logger.ASSERT server-side (this should probably be merged into a single globally-available function). If something asserts client-side, an ERROR-level log statement is made of the stack-trace (which triggers an error report upload) and the debugger is triggered. Server-side just logs the stack trace. Obviously there's no preprocessor in javascript, so the assert condition check will always run even if asserts are globally disabled.
 
 ######Globals.implements
 
