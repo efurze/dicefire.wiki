@@ -11,7 +11,7 @@ Welcome to the dicefire wiki!
 * Point your browser to localhost:1337
 * Wait ~20 seconds. It's pretty slow to connect
 
-######If you add a new client file 
+######If You Add a New Client-Side File 
 add it to
 
       views/partials/includes.hbs
@@ -26,7 +26,28 @@ Unless it's something that you're sure will only run in the browser (like the Up
 	   module.exports = <ModuleName>;
       }
 
-Make sure the _ModuleName_ you export matches the classname that's visible in the browser. And if your file uses any external classes, you'll need to require them inside of a similar wrapper.
+Make sure the _ModuleName_ you export matches the classname that's visible in the browser. And if your file uses any external classes, you'll need to require them inside of a similar wrapper:
+
+      if (typeof module !== 'undefined' && module.exports) {
+	   var Globals = require('../globals.js');
+      }
+
+
+######Runtime ASSERTS
+
+There's an ASSERT function available as Globals.ASSERT client-side or Logger.ASSERT server-side (this should probably be merged into a single globally-available function). If something asserts client-side, an ERROR-level log statement is made (which triggers an error report upload) with the stack trace and the debugger is triggered. Server-side just logs the stack trace. Obviously there's no preprocessor in javascript, so your assert condition check will always run even if asserts are globally disabled.
+
+######Globals.implements
+
+This is kind of silly, but I hate javascript's lack of static typing. As a semi-workaround, I added this function in Globals:
+
+       Globals.implements = function(obj, iface) 
+
+Which returns true iff _obj_ has every function that _iface_ does. I've found this useful in using the half-assed interfaces some of the classes use as listeners/controllers, so you'll see 
+
+      Globals.ASSERT(Globals.implements(this, whatever.interface))
+
+in a lot of the constructors.
 
 -----------
 [Client Overview](https://github.com/mikeslemmer/dicefire/wiki/Client-Overview)
