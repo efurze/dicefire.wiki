@@ -69,6 +69,7 @@ Client finishes initialization when:
 
 * GameInfo request completes (Client.gameInfoCB() is called)
 * MapData request completes (Client.mapDataCB() is called)
+* Client sends 'player_intialized' message
 
 At this point, the following happens repeatedly
 
@@ -87,7 +88,5 @@ At this point, the following happens repeatedly
 The state pushing and rendering are not synchronized, so many states can buffer before they're displayed. The buffering is handled by js/utils/History.js. This is further complicated by the fact that the user can view previously rendered 'historical' states.
 
 If the client isn't a watcher, it will, at some point, get a 'create_human' message from the server, which assigns the client a playerId. The server also sends a 'start_turn' message to let the client know that it's ready to accept moves from the user.
-
-The Client state handling is generally pretty messy and a bit fragile. It should probably be turned into an explicit state machine at some point, although I think that would require adding e.g. a 'client_initialized' message to the Socket protocol so the client and server can synchronize. As it is, the server just sends events without waiting for the client to be ready.
 
 Additionally, it can (optionally) run the AIs. The AIs are more-or-less independent from the rest of the client - they can, in principle, be for a completely different game (although that's not currently implemented). The client starts an AI when it gets a 'create_bot' message (Client.create_bot() is invoked). The created AI is handled by js/controllers/socketAIController.js
